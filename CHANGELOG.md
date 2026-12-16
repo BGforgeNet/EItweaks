@@ -1,5 +1,17 @@
+- [2.1](#21)
 - [2.0](#20)
 - [1.0](#10)
+
+### 2.1
+
+The starter version bundles [eix 0.3.2](https://github.com/BGforgeNet/eix/releases/tag/v0.3.2).
+
+#### Added
+- Multiplayer hosts can set `Multiplayer=1` under `[AutoPause]` in `mods\eitweaks\eix.ini` to request a pause for
+  everyone when any party triggers one of the host's rules. Multiplayer AutoPause is off by default.
+
+#### Fixed
+- Fixed a rare crash when the game drew a unit's shadow before its first animation update.
 
 ### 2.0
 
