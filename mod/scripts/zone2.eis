@@ -1,0 +1,1113 @@
+GlobalVars (
+  HasKey : float,
+  NULL : object,
+  VSS#i#val : object,
+  i : object,
+  AmbushKey : object,
+  LeverA : object,
+  LeverF : object,
+  LeverL : object,
+  MTF1 : object,
+  MTF2 : object,
+  MTF3 : object,
+  MTF4 : object,
+  MTFW : object,
+  MTLW : object,
+  MTPF : object,
+  Trap1 : object,
+  Trap2 : object,
+  Trap3 : object,
+  Trap4 : object,
+  Cellar : object,
+  Heroes : group 
+)
+
+DeclareScript VCheck#0#1 (  this : object )
+DeclareScript VTriger#0#2 (  this : object )
+DeclareScript VTriger#0#4 (  this : object )
+DeclareScript VTriger#0#7 (  this : object )
+DeclareScript VCheck#0#8 (  this : object )
+DeclareScript VTriger#0#9 (  this : object )
+DeclareScript VTriger#0#13 (  this : object )
+DeclareScript VCheck#0#14 (  this : object )
+DeclareScript VTriger#0#15 (  this : object )
+DeclareScript VTriger#0#19 (  this : object )
+DeclareScript VCheck#0#20 (  this : object )
+DeclareScript VTriger#0#22 (  this : object )
+DeclareScript VTriger#0#25 (  this : object )
+DeclareScript VCheck#0#26 (  this : object )
+DeclareScript VTriger#0#27 (  this : object )
+DeclareScript VTriger#0#31 (  this : object )
+DeclareScript VCheck#0#32 (  this : object )
+DeclareScript VTriger#0#33 (  this : object )
+DeclareScript VTriger#0#37 (  this : object )
+DeclareScript VCheck#0#38 (  this : object )
+DeclareScript VTriger#0#39 (  this : object )
+DeclareScript VCheck#0#44 (  this : object )
+DeclareScript VCheck#0#49 (  this : object )
+DeclareScript VTriger#0#51 (  this : object )
+DeclareScript VTriger#0#53 (  this : object )
+DeclareScript VCheck#0#54 (  this : object )
+DeclareScript VTriger#0#56 (  this : object )
+DeclareScript VTriger#0#59 (  this : object )
+DeclareScript VTriger#0#61 (  this : object )
+DeclareScript VCheck#0#62 (  this : object )
+DeclareScript VTriger#0#63 (  this : object )
+DeclareScript VTriger#0#64 (  this : object )
+DeclareScript VTriger#0#69 (  this : object )
+DeclareScript VCheck#0#70 (  this : object )
+DeclareScript VTriger#0#72 (  this : object )
+DeclareScript VCheck#0#74 (  this : object )
+DeclareScript VTriger#0#76 (  this : object )
+DeclareScript VTriger#0#78 (  this : object )
+DeclareScript VCheck#0#79 (  this : object )
+DeclareScript VTriger#0#80 (  this : object )
+DeclareScript VCheck#0#81 (  this : object )
+DeclareScript VTriger#0#82 (  this : object )
+DeclareScript VTriger#0#87 (  this : object )
+DeclareScript VCheck#0#88 (  this : object )
+DeclareScript VTriger#0#90 (  this : object )
+DeclareScript VCheck#0#94 (  this : object )
+DeclareScript VTriger#0#96 (  this : object )
+DeclareScript VCheck#0#98 (  this : object )
+DeclareScript VCheck#0#99 (  this : object )
+DeclareScript VTriger#0#101 (  this : object )
+DeclareScript VTriger#0#107 (  this : object )
+DeclareScript VCheck#0#108 (  this : object )
+DeclareScript VCheck#0#109 (  this : object )
+DeclareScript VCheck#0#110 (  this : object )
+DeclareScript VTriger#0#111 (  this : object )
+DeclareScript VTriger#0#112 (  this : object )
+DeclareScript VCheck#0#116 (  this : object )
+DeclareScript VTriger#0#117 (  this : object )
+DeclareScript VTriger#0#119 (  this : object )
+DeclareScript VCheck#0#121 (  this : object )
+DeclareScript VTriger#0#122 (  this : object )
+DeclareScript VTriger#0#123 (  this : object )
+DeclareScript VCheck#0#124 (  this : object )
+DeclareScript VCheck#0#127 (  this : object )
+DeclareScript VTriger#0#128 (  this : object )
+DeclareScript VCheck#0#130 (  this : object )
+DeclareScript VTriger#0#131 (  this : object )
+DeclareScript #OnBriefingComplete (  nPlayer : float,  szComplete : string )
+
+Script VCheck#0#1
+(
+  if
+  (
+    IsGreater( GetX( this ) , 40 ) 
+    IsGreater( GetY( this ) , 55 ) 
+    IsLess( GetX( this ) , 47 ) 
+    IsLess( GetY( this ) , 60 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#4( this ) 
+  )
+)
+
+Script VTriger#0#2
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    SendEvent( 1, 99 ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#1( VSS#i#val ) 
+    )
+  )
+)
+
+Script VTriger#0#4
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    SendEvent( 1, 100 ) 
+    CreateParticleSource( 10001, GetX( Trap1 ) , GetY( Trap1 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10001, 43.5, 57.5, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10011, 43.5, 57.5, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#2( this ) 
+  )
+)
+
+Script VTriger#0#7
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#8( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#8
+(
+  if
+  (
+    IsGreater( GetX( this ) , 39 ) 
+    IsGreater( GetY( this ) , 65 ) 
+    IsLess( GetX( this ) , 45 ) 
+    IsLess( GetY( this ) , 69 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#9( this ) 
+  )
+)
+
+Script VTriger#0#9
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10002, GetX( Trap1 ) , GetY( Trap1 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10002, 42, 67, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10012, 42, 67, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#7( this ) 
+  )
+)
+
+Script VTriger#0#13
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#14( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#14
+(
+  if
+  (
+    IsGreater( GetX( this ) , 47 ) 
+    IsGreater( GetY( this ) , 68 ) 
+    IsLess( GetX( this ) , 51 ) 
+    IsLess( GetY( this ) , 74 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#15( this ) 
+  )
+)
+
+Script VTriger#0#15
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10003, GetX( Trap2 ) , GetY( Trap2 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10003, 49, 71, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10013, 49, 71, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#13( this ) 
+  )
+)
+
+Script VTriger#0#19
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#20( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#20
+(
+  if
+  (
+    IsGreater( GetX( this ) , 45 ) 
+    IsGreater( GetY( this ) , 80 ) 
+    IsLess( GetX( this ) , 50 ) 
+    IsLess( GetY( this ) , 84 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#22( this ) 
+  )
+)
+
+Script VTriger#0#22
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10004, GetX( Trap2 ) , GetY( Trap2 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10004, 47.5, 82, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10013, 47.5, 82, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#19( this ) 
+  )
+)
+
+Script VTriger#0#25
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#26( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#26
+(
+  if
+  (
+    IsGreater( GetX( this ) , 39 ) 
+    IsGreater( GetY( this ) , 83 ) 
+    IsLess( GetX( this ) , 43 ) 
+    IsLess( GetY( this ) , 85 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#27( this ) 
+  )
+)
+
+Script VTriger#0#27
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10005, GetX( Trap3 ) , GetY( Trap3 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10005, 41, 84, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10015, 41, 84, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#25( this ) 
+  )
+)
+
+Script VTriger#0#31
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#32( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#32
+(
+  if
+  (
+    IsGreater( GetX( this ) , 39 ) 
+    IsGreater( GetY( this ) , 90 ) 
+    IsLess( GetX( this ) , 43 ) 
+    IsLess( GetY( this ) , 94 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#33( this ) 
+  )
+)
+
+Script VTriger#0#33
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10006, GetX( Trap3 ) , GetY( Trap3 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10006, 41, 92, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10016, 41, 92, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#31( this ) 
+  )
+)
+
+Script VTriger#0#37
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#38( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#38
+(
+  if
+  (
+    IsGreater( GetX( this ) , 40 ) 
+    IsGreater( GetY( this ) , 100 ) 
+    IsLess( GetX( this ) , 46 ) 
+    IsLess( GetY( this ) , 106 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#39( this ) 
+  )
+)
+
+Script VTriger#0#39
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 10007, GetX( Trap4 ) , GetY( Trap4 ) , 6, 0.3, "Fireball" ) 
+    MoveParticleSource( 10007, 43, 103, 1.63, 15, 1 ) 
+    Sleep( 15 ) 
+    CreateParticleSource( 10017, 43, 103, 1.63, 0.6, "Fireblast" ) 
+    InflictDamage( this, 30 ) 
+    Sleep( 30 ) 
+    VTriger#0#37( this ) 
+  )
+)
+
+Script VCheck#0#44
+(
+  if
+  (
+    Not( IsEqual( GSGetVar( 0, "WitchKey" ) , 1 )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VCheck#0#49( this ) 
+  )
+)
+
+Script VCheck#0#49
+(
+  if
+  (
+    IsEqual( GetLeverState( AmbushKey ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#51( this ) 
+  )
+)
+
+Script VTriger#0#51
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVar( 0, "WitchKey", 1 ) 
+    GiveQuestItem( 0, "AmbushKey00" ) 
+    RemoveUnitFromServer( AmbushKey ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.2", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.3", 1 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.4", 1 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.5", 1 ) 
+  )
+)
+
+Script VTriger#0#53
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#54( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#54
+(
+  if
+  (
+    IsGreater( GetX( this ) , 72 ) 
+    IsGreater( GetY( this ) , 58 ) 
+    IsLess( GetX( this ) , 77 ) 
+    IsLess( GetY( this ) , 65 ) 
+    Not( IsEqual( GSGetVar( 0, "Tr1Des" ) , 1 )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#56( this ) 
+    VTriger#0#59( this ) 
+  )
+)
+
+Script VTriger#0#56
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 11001, 74.5, 61.5, 1.31, 5, "PoisonFog" ) 
+    InflictDamage( this, 100 ) 
+    Sleep( 1 ) 
+    VTriger#0#53( this ) 
+  )
+)
+
+Script VTriger#0#59
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVar( 0, "Tr1Act", 1 ) 
+  )
+)
+
+Script VTriger#0#61
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#62( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#62
+(
+  if
+  (
+    IsGreater( GetX( this ) , 84 ) 
+    IsGreater( GetY( this ) , 114 ) 
+    IsLess( GetX( this ) , 91 ) 
+    IsLess( GetY( this ) , 123 ) 
+    Not( IsEqual( GSGetVar( 0, "Tr2Des" ) , 1 )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#64( this ) 
+    VTriger#0#63( this ) 
+  )
+)
+
+Script VTriger#0#63
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    CreateParticleSource( 11002, 87.5, 118.5, 1.63, 5, "PoisonFog" ) 
+    InflictDamage( this, 100 ) 
+    Sleep( 1 ) 
+    VTriger#0#61( this ) 
+  )
+)
+
+Script VTriger#0#64
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVar( 0, "Tr2Act", 1 ) 
+  )
+)
+
+Script VTriger#0#69
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+    )
+  )
+)
+
+Script VCheck#0#70
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#72( this ) 
+  )
+)
+
+Script VTriger#0#72
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "Tr1Des", 1 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.3", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.4", 1 ) 
+    VCheck#0#74( this ) 
+  )
+)
+
+Script VCheck#0#74
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "Tr1Act" ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#76( this ) 
+  )
+)
+
+Script VTriger#0#76
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSDelVar( 0, "Tr1Act" ) 
+    DeleteParticleSource( 11001 ) 
+  )
+)
+
+Script VTriger#0#78
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+    )
+  )
+)
+
+Script VCheck#0#79
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#80( this ) 
+  )
+)
+
+Script VTriger#0#80
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "Tr2Des", 1 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.4", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.5", 1 ) 
+    VCheck#0#81( this ) 
+  )
+)
+
+Script VCheck#0#81
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "Tr2Act" ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#82( this ) 
+  )
+)
+
+Script VTriger#0#82
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSDelVar( 0, "Tr2Act" ) 
+    DeleteParticleSource( 11002 ) 
+  )
+)
+
+Script VTriger#0#87
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#88( VSS#i#val ) 
+    )
+  )
+)
+
+Script VCheck#0#88
+(
+  if
+  (
+    UnitInSquare( this, 49, 142, 62, 155 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#90( this ) 
+  )
+)
+
+Script VTriger#0#90
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.6", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g", 2 ) 
+  )
+)
+
+Script VCheck#0#94
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "Rune" ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#96( this ) 
+  )
+)
+
+Script VTriger#0#96
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "b.bz2g.z0", 2 ) 
+    GSSetVarMax( 0, "b.bz2g.z1", 1 ) 
+    QuestComplete( 0, "q6g" ) 
+    EraseQuestItem( 0, 10 ) 
+  )
+)
+
+Script VCheck#0#98
+(
+  if
+  (
+    IsLess( GSGetVar( 0, "q.gz2g.q6g" ) , 2 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VCheck#0#99( this ) 
+  )
+)
+
+Script VCheck#0#99
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "q.gz2g.q6g" ) , 2 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#101( this ) 
+  )
+)
+
+Script VTriger#0#101
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "z.gz2g", 2 ) 
+    GSSetVarMax( 0, "z.bz2g", 2 ) 
+    EraseQuestItem( 0, 9 ) 
+    VCheck#0#94( this ) 
+  )
+)
+
+Script VTriger#0#107
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    ActivateTrap( MTPF, 0 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.5", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.6", 1 ) 
+  )
+)
+
+Script VCheck#0#108
+(
+  if
+  (
+    IsEqual( GetLeverState( LeverA ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#107( this ) 
+  )
+)
+
+Script VCheck#0#109
+(
+  if
+  (
+    IsEqual( GetLeverState( LeverF ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#111( this ) 
+  )
+)
+
+Script VCheck#0#110
+(
+  if
+  (
+    IsEqual( GetLeverState( LeverL ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#112( this ) 
+  )
+)
+
+Script VTriger#0#111
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    ActivateTrap( MTFW, 0 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.4", 2 ) 
+  )
+)
+
+Script VTriger#0#112
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    ActivateTrap( MTLW, 0 ) 
+    ActivateTrap( MTF1, 0 ) 
+    ActivateTrap( MTF2, 0 ) 
+    ActivateTrap( MTF3, 0 ) 
+    ActivateTrap( MTF4, 0 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.3", 2 ) 
+  )
+)
+
+Script VCheck#0#116
+(
+  if
+  (
+    IsLess( GetX( this ) , 56 ) 
+    IsLess( GetY( this ) , 111 ) 
+    IsGreater( GetX( this ) , 33 ) 
+    IsGreater( GetY( this ) , 106 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#119( this ) 
+  )
+)
+
+Script VTriger#0#117
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    For( VSS#i#val, Heroes ) 
+    (
+      VCheck#0#116( VSS#i#val ) 
+    )
+  )
+)
+
+Script VTriger#0#119
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.1", 2 ) 
+    GSSetVarMax( 0, "q.gz2g.q6g.2", 1 ) 
+  )
+)
+
+Script VCheck#0#121
+(
+  if
+  (
+    IsDead( GetObjectByName( "Merc1" )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#122( this ) 
+  )
+)
+
+Script VTriger#0#122
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "adeadn1", 1 ) 
+  )
+)
+
+Script VTriger#0#123
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "adeadn3", 1 ) 
+  )
+)
+
+Script VCheck#0#124
+(
+  if
+  (
+    IsDead( GetObjectByName( "Merc3" )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#123( this ) 
+  )
+)
+
+Script VCheck#0#127
+(
+  if
+  (
+    Not( IsAlive( GetObjectByID( "1338" )  )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#128( this ) 
+  )
+)
+
+Script VTriger#0#128
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "Troll-1Dead", 1 ) 
+  )
+)
+
+Script VCheck#0#130
+(
+  if
+  (
+    Not( IsAlive( GetObjectByID( "1339" )  )  ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    VTriger#0#131( this ) 
+  )
+)
+
+Script VTriger#0#131
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "Troll-3Dead", 1 ) 
+  )
+)
+
+Script #OnBriefingComplete
+(
+  if
+  (
+  )
+  then
+  (
+    KillScript(  ) 
+  )
+)
+
+WorldScript
+(
+  Sleep( 2 ) 
+  AmbushKey = GetObjectByID( "1281" ) 
+  LeverA = GetObjectByID( "1321" ) 
+  LeverF = GetObjectByID( "1322" ) 
+  LeverL = GetObjectByID( "1323" ) 
+  MTF1 = GetObjectByID( "1324" ) 
+  MTF2 = GetObjectByID( "1325" ) 
+  MTF3 = GetObjectByID( "1326" ) 
+  MTF4 = GetObjectByID( "1327" ) 
+  MTFW = GetObjectByID( "1328" ) 
+  MTLW = GetObjectByID( "1329" ) 
+  MTPF = GetObjectByID( "1330" ) 
+  Trap1 = GetObjectByID( "1334" ) 
+  Trap2 = GetObjectByID( "1335" ) 
+  Trap3 = GetObjectByID( "1336" ) 
+  Trap4 = GetObjectByID( "1337" ) 
+  Cellar = GetObjectByID( "653" ) 
+  VCheck#0#44( NULL ) 
+  VTriger#0#87( NULL ) 
+  VCheck#0#98( NULL ) 
+  VCheck#0#108( NULL ) 
+  VCheck#0#109( NULL ) 
+  VCheck#0#110( NULL ) 
+  VTriger#0#117( NULL ) 
+  VCheck#0#127( NULL ) 
+  VCheck#0#130( NULL ) 
+)
