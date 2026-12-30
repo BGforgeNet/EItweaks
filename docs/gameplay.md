@@ -4,6 +4,7 @@
 - [Exploits](#exploits)
 - [Genocide](#genocide)
 - [PC and team](#pc-and-team)
+- [Global map](#global-map)
 
 ### Walking and running
 
@@ -27,3 +28,7 @@
 
 - PC no longer has a level of backstab perk pre-selected. That allows for greater flexibility in character development.
 - Starter version: mercenaries travel with the hero between allods and join the finale party. One from an earlier allod can be left in a later base and taken back there. `Travel=0` in `eitweaks.ini` in `mods\eitweaks` restores the original game behaviour.
+
+### Global map
+
+- Gipath: after the road to the witch is walked, the global map shows both the road and the witch's cave for the rest of the allod. The cave's marker travels straight to the cave, and the road's marker opens its quest screen, so the road can be entered again. Originally the road's marker led to the cave, and the road could not be entered from the map. Saves made before the change get the road back on the first visit to the village.

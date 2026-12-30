@@ -239,6 +239,7 @@ DeclareScript VCheck#0#623 (  this : object )
 DeclareScript VTriger#0#624 (  this : object )
 DeclareScript VCheck#0#626 (  this : object )
 DeclareScript VTriger#0#627 (  this : object )
+DeclareScript RoadReopen (  this : object )
 DeclareScript #OnBriefingComplete (  nPlayer : float,  szComplete : string )
 
 Script VCheck#0#1
@@ -4807,8 +4808,22 @@ Script #OnBriefingComplete
   )
 )
 
+Script RoadReopen
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "z.gz2g" ) , 2 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVar( 0, "z.gz2g", 1 ) 
+  )
+)
+
 WorldScript
 (
+  RoadReopen( NULL ) 
   Sleep( 2 ) 
   PodMaster = GetObjectByID( "927062" ) 
   SG1 = GetObjectByID( "341484" ) 

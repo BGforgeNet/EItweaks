@@ -221,6 +221,12 @@ gz2g 1
 #passtime
 2
 
+## To Witch-Brief
+#exit 3
+bz2g 1
+#passtime
+2
+
 #################################################
 
 ## Witch
@@ -310,6 +316,16 @@ gz2g_bz2g 1
 ## To Witch
 #exit 1
 gz2g 3
+
+## To Witch-Brief
+#exit 2
+bz2g 1
+
+## To Base
+#exit 3
+bz1g 1
+#passtime
+4
 
 ################################################
 
@@ -445,6 +461,12 @@ gz3g 2
 ## To Witch
 #exit 2
 gz2g 2
+
+## To Witch-Brief
+#exit 3
+bz2g 1
+#passtime
+4
 
 ################################################
 

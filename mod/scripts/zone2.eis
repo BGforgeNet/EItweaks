@@ -837,7 +837,6 @@ Script VTriger#0#101
   then
   (
     KillScript(  ) 
-    GSSetVarMax( 0, "z.gz2g", 2 ) 
     GSSetVarMax( 0, "z.bz2g", 2 ) 
     EraseQuestItem( 0, 9 ) 
     VCheck#0#94( this ) 
