@@ -33,12 +33,15 @@ mkdir "$work/zips"
 podman run --rm --network none -v "$repo:/repo:ro" -v "$downloads:/downloads:ro" -v "$work/zips:/out" \
     eitweaks-build eibuild build /repo /downloads "$version" /out
 cp build/installer.iss "$work/"
-cp "$downloads/EIStarter-UM-0.3.0.zip" "$work/"
+# The launcher package downloads.txt pins; the installer embeds it and checks it against the pinned SHA256.
+read -r starter_zip starter_sha _ < <(grep '^EIStarter-UM-.*\.zip ' build/downloads.txt)
+cp "$downloads/$starter_zip" "$work/"
 podman run --rm --network none -v "$work/zips:/zips:ro" -v "$work:/work" eitweaks-build \
     eibuild payload /zips "$version" /work/payload
 # The compiler runs as the image's own user, which writes the installer under the script's folder.
 chmod -R a+rwX "$work"
-podman run --rm --network none -v "$work:/work" "$inno" /work/installer.iss "/DVersion=$version"
+podman run --rm --network none -v "$work:/work" "$inno" /work/installer.iss "/DVersion=$version" \
+    "/DStarterZipName=$starter_zip" "/DStarterZipSHA256=$starter_sha"
 cp "$work/out/eitweaks-$version.exe" "$out/"
 podman run --rm --network none -v "$out:/out" -w /out eitweaks-build \
     sh -c "sha256sum eitweaks-$version.exe > SHA256SUMS"

@@ -52,10 +52,10 @@ func starterOnly() []string {
 }
 
 // umSource tells where um.dll's source is: the downloaded um.dll is Universal Mod's release build of that commit.
-const umSource = `um.dll is Universal Mod's, from its 0.8.8 release, under the GNU General Public License version 3
-(um-LICENSE.txt). Its source is the commit that release's tag names:
+const umSource = `um.dll is Universal Mod's, from its 0.8.9 release, under the GNU General Public License version 3
+(um-LICENSE.txt). Its source is the commit that release's files were built from, the head of the beta branch:
 
-https://github.com/Kyr4l/ei-universal-mod/tree/810a9019a57d1b3081e39d50444f3339ba0fa56f/resources/universal-mod/um-dll
+https://github.com/Kyr4l/ei-universal-mod/tree/083f2179e1117ade4b39dc88217ffdff0f40da67/resources/universal-mod/um-dll
 
 tools/ei-um-autopacker/makemod.sh at the same commit builds it.
 `

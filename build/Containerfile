@@ -2,7 +2,7 @@
 # Debian sid because um-multitool 1.15.2 needs glibc 2.43. Base images are pinned by digest; Debian packages
 # are not, which can change the tools' binaries but not what they produce.
 
-FROM docker.io/library/debian:sid-slim@sha256:07a3205e8583fdff12d2b05bd030f50437e9fd340ee616df0c05dc77af75767b AS um
+FROM docker.io/library/debian:sid-slim@sha256:519babd7eb8bea95d110bfcd2c322c1a4ddb453dcba0aec454073917eec5d28a AS um
 # Unpinned on purpose (see above): sid replaces package versions faster than pins would survive.
 # hadolint ignore=DL3008
 RUN apt-get update -qq \
@@ -18,7 +18,7 @@ RUN git -C /um apply /um-multitool.patch \
     && rm /um/tools/um-multitool/um-multitool \
     && make -C /um/tools/um-multitool -j"$(nproc)" linux
 
-FROM docker.io/library/golang:1.27-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS go
+FROM docker.io/library/golang:1.27-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS go
 WORKDIR /eibuild
 COPY go.mod ./
 COPY cmd cmd
@@ -27,7 +27,7 @@ COPY internal internal
 RUN CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go test ./...
 RUN CGO_ENABLED=0 go build -trimpath -o /eibuild-bin ./cmd/eibuild
 
-FROM docker.io/library/debian:sid-slim@sha256:07a3205e8583fdff12d2b05bd030f50437e9fd340ee616df0c05dc77af75767b
+FROM docker.io/library/debian:sid-slim@sha256:519babd7eb8bea95d110bfcd2c322c1a4ddb453dcba0aec454073917eec5d28a
 # hadolint ignore=DL3008
 RUN apt-get update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libglfw3 libgl1 ca-certificates \
