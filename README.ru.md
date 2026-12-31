@@ -1,6 +1,6 @@
 # EItweaks
 
-[English](README.md)
+**Language:** [English](README.md) | Русский
 
 [![Статус сборки](https://github.com/BGforgeNet/EItweaks/actions/workflows/build.yml/badge.svg)](https://github.com/BGforgeNet/EItweaks/actions/workflows/build.yml)
 [![Patreon](https://img.shields.io/badge/Patreon-support-FF424D?logo=Patreon&labelColor=141518)](https://www.patreon.com/BGforge)
