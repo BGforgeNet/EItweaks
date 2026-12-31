@@ -888,7 +888,8 @@ begin
   end;
   if Problem <> '' then
   begin
-    MsgBox(Problem, mbError, MB_OK);
+    { Silent installs call this too; under /SUPPRESSMSGBOXES Setup then exits instead of waiting on the box. }
+    SuppressibleMsgBox(Problem, mbError, MB_OK, IDOK);
     Result := False;
   end;
 end;
