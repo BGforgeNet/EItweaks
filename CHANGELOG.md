@@ -1,6 +1,28 @@
+- [2.2](#22)
 - [2.1](#21)
 - [2.0](#20)
 - [1.0](#10)
+
+### 2.2
+
+The starter version bundles [eix 0.3.3](https://github.com/BGforgeNet/eix/releases/tag/v0.3.3), EIStarter-UM 0.3.3 and `um.dll` 1.8.4.
+
+#### Added
+- Gipath: after the road to the witch is walked, the global map shows both the road and the witch's cave for the rest
+  of the allod. The cave's marker travels to the cave, and the road's marker enters the road again.
+
+#### Changed
+- The starter installer updates an EIStarter-UM older than 0.3.1 to 0.3.3, keeping its settings and mods. The new
+  launcher runs from a folder whose name has letters outside the Windows code page, such as Cyrillic on an English
+  Windows, and keeps borderless mode working on a scaled display.
+
+#### Fixed
+- Starter version: fixed crashes after some units are deleted, such as a looted corpse, and after a zone is loaded
+  again (eix 0.3.3).
+- The starter installer stopped with "EIStarter-UM archive checksum mismatch" when it had to install or update
+  EIStarter-UM.
+- A silent install (`/VERYSILENT /SUPPRESSMSGBOXES`) that cannot proceed, such as for a folder without the game,
+  exits instead of waiting on an error message.
 
 ### 2.1
 
