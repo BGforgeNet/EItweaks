@@ -1,5 +1,7 @@
 # EItweaks
 
+[Русский](README.ru.md)
+
 [![Build status](https://github.com/BGforgeNet/EItweaks/actions/workflows/build.yml/badge.svg)](https://github.com/BGforgeNet/EItweaks/actions/workflows/build.yml)
 [![Patreon](https://img.shields.io/badge/Patreon-support-FF424D?logo=Patreon&labelColor=141518)](https://www.patreon.com/BGforge)
 [![Telegram](https://img.shields.io/badge/telegram-join%20%20%20%20%E2%9D%B1%E2%9D%B1%E2%9D%B1-darkorange?logo=telegram)](https://t.me/bgforge)
