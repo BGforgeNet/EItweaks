@@ -4827,6 +4827,7 @@ Script RuinsReopen
   if
   (
     IsEqual( GSGetVar( 0, "z.gz1g" ) , 2 ) 
+    Not( IsEqual( GSGetVar( 0, "ini.spelladdon.gameplay.dontmergegipathzones" ) , 1 )  ) 
   )
   then
   (
