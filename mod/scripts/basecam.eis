@@ -241,6 +241,8 @@ DeclareScript VCheck#0#626 (  this : object )
 DeclareScript VTriger#0#627 (  this : object )
 DeclareScript RoadReopen (  this : object )
 DeclareScript RuinsReopen (  this : object )
+DeclareScript RoadFinished (  this : object )
+DeclareScript RuinsFinished (  this : object )
 DeclareScript #OnBriefingComplete (  nPlayer : float,  szComplete : string )
 
 Script VCheck#0#1
@@ -4814,6 +4816,7 @@ Script RoadReopen
   if
   (
     IsEqual( GSGetVar( 0, "z.gz2g" ) , 2 ) 
+    Not( IsEqual( GSGetVar( 0, "ini.spelladdon.gameplay.dontmergegipathzones" ) , 1 )  ) 
   )
   then
   (
@@ -4836,10 +4839,40 @@ Script RuinsReopen
   )
 )
 
+Script RoadFinished
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "q.gz2g.q6g" ) , 2 ) 
+    IsEqual( GSGetVar( 0, "ini.spelladdon.gameplay.dontmergegipathzones" ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "z.gz2g", 2 ) 
+  )
+)
+
+Script RuinsFinished
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "q.gz1g.q0g" ) , 2 ) 
+    IsEqual( GSGetVar( 0, "ini.spelladdon.gameplay.dontmergegipathzones" ) , 1 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "z.gz1g", 2 ) 
+  )
+)
+
 WorldScript
 (
   RoadReopen( NULL ) 
   RuinsReopen( NULL ) 
+  RoadFinished( NULL ) 
+  RuinsFinished( NULL ) 
   Sleep( 2 ) 
   PodMaster = GetObjectByID( "927062" ) 
   SG1 = GetObjectByID( "341484" ) 

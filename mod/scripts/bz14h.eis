@@ -40,6 +40,7 @@ DeclareScript VTriger#0#49 (  this : object )
 DeclareScript VCheck#0#51 (  this : object )
 DeclareScript VTriger#0#52 (  this : object )
 DeclareScript CTravelOffers (  this : object )
+DeclareScript CaveFinished (  this : object )
 DeclareScript #OnBriefingComplete (  nPlayer : float,  szComplete : string )
 
 Script VTriger#0#1
@@ -831,8 +832,22 @@ Script #OnBriefingComplete
   )
 )
 
+Script CaveFinished
+(
+  if
+  (
+    IsEqual( GSGetVar( 0, "q.gz16h.q63h" ) , 2 ) 
+  )
+  then
+  (
+    KillScript(  ) 
+    GSSetVarMax( 0, "z.gz16h", 2 ) 
+  )
+)
+
 WorldScript
 (
+  CaveFinished( NULL ) 
   Sleep( 2 ) 
   MuzicGoer = GetObjectByID( "28372" ) 
   MuzicPretty = GetObjectByID( "585377" ) 
