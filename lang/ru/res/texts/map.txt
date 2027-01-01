@@ -1939,6 +1939,8 @@ cave
 gz15h_gz16h 2
 #deploy
 5 74 25 86
+#remove
+0 74 5 86
 #view
 254.196
 #passtime
@@ -2094,6 +2096,9 @@ gz15h 1
 ##To Mine
 #exit 2
 gz16h 1
+## To the camp, after the story
+#exit 3
+gz17h_bz14h 2
 
 ###################################################################
 
@@ -2215,6 +2220,12 @@ gz17h_bz14h 1
 ## To Desert
 #exit 1
 gz17h 2
+## To the canyon and the cave, after the story
+#exit 2
+gz15h_gz16h 3
+## To the camp
+#exit 3
+bz14h 1
 
 ####################################################################
 
