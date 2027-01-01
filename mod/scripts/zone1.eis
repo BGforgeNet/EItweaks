@@ -102,6 +102,7 @@ DeclareScript VTriger#0#199 (  this : object )
 DeclareScript VCheck#0#201 (  this : object )
 DeclareScript VTriger#0#203 (  this : object )
 DeclareScript VTriger#0#205 (  this : object )
+DeclareScript RoadsClosed (  this : object )
 DeclareScript VCheck#0#209 (  this : object )
 DeclareScript VTriger#0#210 (  this : object )
 DeclareScript VCheck#0#212 (  this : object )
@@ -172,6 +173,7 @@ Script VCheck#0#1
   if
   (
     IsLess( DistanceUnitUnit( this, DgunDragon ) , 10 ) 
+    Not( IsEqual( GSGetVar( 0, "PeasRun" ) , 2 )  ) 
     Not( Any( i, Peasans, IsEnemy( i, 0 )  )  ) 
   )
   then
@@ -957,7 +959,7 @@ Script VTriger#0#169
     GSSetVarMax( 0, "q.gz1g.q0g", 2 ) 
     GSSetVarMax( 0, "b.bz1g.s1", 1 ) 
     GSSetVarMax( 0, "b.pig.p0", 1 ) 
-    GSSetVarMax( 0, "z.gz1g", 2 ) 
+    GSSetVarMax( 0, "z.gz1g", 1 ) 
     GSSetVarMax( 0, "z.bz1g", 2 ) 
     LeaveToZone( 0, "bz1g", 0 ) 
   )
@@ -1089,7 +1091,7 @@ Script VTriger#0#188
     GSSetVarMax( 0, "b.merc8.n8_8", 1 ) 
     GSSetVarMax( 0, "b.merc9.n8_9", 1 ) 
     GSSetVarMax( 0, "b.merc10.n8_10", 1 ) 
-    GSSetVarMax( 0, "z.gz1g", 2 ) 
+    GSSetVarMax( 0, "z.gz1g", 1 ) 
     GSSetVarMax( 0, "z.bz1g", 2 ) 
   )
 )
@@ -1148,7 +1150,7 @@ Script VTriger#0#194
     GSSetVarMax( 0, "b.elder.s1", 1 ) 
     GSSetVarMax( 0, "FirstComing", 1 ) 
     GSSetVarMax( 0, "b.pig.p0", 1 ) 
-    GSSetVarMax( 0, "z.gz1g", 2 ) 
+    GSSetVarMax( 0, "z.gz1g", 1 ) 
     GSSetVarMax( 0, "z.bz1g", 2 ) 
     GSSetVar( 0, "CRAPT", 1 ) 
     LeaveToZone( 0, "bz1g", 0 ) 
@@ -1219,9 +1221,22 @@ Script VTriger#0#205
     KillScript(  ) 
     Sleep( 6 ) 
     GSSetVarMax( 0, "b.bz2g.z0", 1 ) 
+    RoadsClosed( this ) 
+    VTriger#0#13( this ) 
+  )
+)
+
+Script RoadsClosed
+(
+  if
+  (
+    IsLess( GSGetVar( 0, "q.gz1g.q0g" ) , 2 ) 
+  )
+  then
+  (
+    KillScript(  ) 
     GSSetVarMax( 0, "z.gz1g_gz2g", 1 ) 
     GSSetVarMax( 0, "z.gz2g_gz3g", 1 ) 
-    VTriger#0#13( this ) 
   )
 )
 
